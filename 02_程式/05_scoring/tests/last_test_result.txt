@@ -1,0 +1,16 @@
+合成資料已產生
+  覆蓋(TWB1):{'n_S': 31, 'n_S_info03': 66, 'n_S_info09': 11, 'n_S_amb': 38, 'n_S_chipmax': 49, 'n_matched': 82, 'n_flip': 15, 'pos_absent': 5, 'allele_mismatch': 2, 'dup_multi': 2, 'weight_na': 1, 'no_hm': 1, 'nonauto': 1, 'no_oa': 1, 'oa_inf_pos_absent': 0, 'oa_inf_ea_not_in_bim': 0, 'oa_inf_multi': 0, 'oa_inf_disagree': 0, 'n_inferred': 1, 'n_chiponly': 0}
+  覆蓋(TWB2):{'n_S': 31, 'n_S_info03': 66, 'n_S_info09': 11, 'n_S_amb': 38, 'n_S_chipmax': 48, 'n_matched': 83, 'n_flip': 14, 'pos_absent': 5, 'allele_mismatch': 1, 'dup_multi': 2, 'weight_na': 1, 'no_hm': 1, 'nonauto': 1, 'no_oa': 1, 'oa_inf_pos_absent': 0, 'oa_inf_ea_not_in_bim': 0, 'oa_inf_multi': 0, 'oa_inf_disagree': 0, 'n_inferred': 1, 'n_chiponly': 0}
+  覆蓋 PGS900005(TWB1):{'n_S': 25, 'n_S_info03': 48, 'n_S_info09': 10, 'n_S_amb': 31, 'n_S_chipmax': 40, 'n_matched': 65, 'n_flip': 0, 'pos_absent': 0, 'allele_mismatch': 0, 'dup_multi': 0, 'weight_na': 0, 'no_hm': 0, 'nonauto': 0, 'no_oa': 0, 'oa_inf_pos_absent': 9, 'oa_inf_ea_not_in_bim': 1, 'oa_inf_multi': 1, 'oa_inf_disagree': 1, 'n_inferred': 59, 'n_chiponly': 6}
+  覆蓋 PGS900005(TWB2):{'n_S': 25, 'n_S_info03': 48, 'n_S_info09': 10, 'n_S_amb': 31, 'n_S_chipmax': 35, 'n_matched': 64, 'n_flip': 0, 'pos_absent': 0, 'allele_mismatch': 0, 'dup_multi': 0, 'weight_na': 0, 'no_hm': 0, 'nonauto': 0, 'no_oa': 0, 'oa_inf_pos_absent': 9, 'oa_inf_ea_not_in_bim': 1, 'oa_inf_multi': 1, 'oa_inf_disagree': 1, 'n_inferred': 59, 'n_chiponly': 5}
+  [K3_R2_T1] 分數欄比對 96 組(每組逐人)
+  [K3_R2_T1] 檢核位點 62 個,類別 ['A1_differs', 'C_atom', 'S_lowINFO', 'amb_D', 'chip_only_E', 'effA1_TWB1', 'effA1_TWB2', 'effA2_TWB1', 'effA2_TWB2', 'flip', 'oa_inferred']
+  [K3_R2_T1] 雙晶片:一致 177、不一致 5、任一缺失 22
+  [K7_R5_T3] 分數欄比對 96 組(每組逐人)
+  [K7_R5_T3] 檢核位點 62 個,類別 ['A1_differs', 'C_atom', 'S_lowINFO', 'amb_D', 'chip_only_E', 'effA1_TWB1', 'effA1_TWB2', 'effA2_TWB1', 'effA2_TWB2', 'flip', 'oa_inferred']
+  [K7_R5_T3] 雙晶片:一致 177、不一致 5、任一缺失 22
+  [K512_R64_T8] 分數欄比對 96 組(每組逐人)
+  [K512_R64_T8] 檢核位點 62 個,類別 ['A1_differs', 'C_atom', 'S_lowINFO', 'amb_D', 'chip_only_E', 'effA1_TWB1', 'effA1_TWB2', 'effA2_TWB1', 'effA2_TWB2', 'flip', 'oa_inferred']
+  [K512_R64_T8] 雙晶片:一致 177、不一致 5、任一缺失 22
+============================================================
+全部通過
