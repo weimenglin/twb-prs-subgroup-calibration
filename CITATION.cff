@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "twb-prs-subgroup-calibration: analysis code for the accuracy and calibration of published polygenic scores across Taiwan Biobank subgroups"
+authors:
+  - family-names: Lin
+    given-names: Wei-Meng
+    affiliation: "Department of Industrial and Information Management, National Cheng Kung University"
+version: 1.0.0
+date-released: 2026-12-17
+license: MIT
+repository-code: "https://github.com/weimenglin/twb-prs-subgroup-calibration"

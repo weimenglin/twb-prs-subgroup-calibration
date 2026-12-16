@@ -1,0 +1,8 @@
+{
+  "title": "twb-prs-subgroup-calibration: analysis code for the accuracy and calibration of published polygenic scores across Taiwan Biobank subgroups",
+  "upload_type": "software",
+  "creators": [{"name": "Lin, Wei-Meng", "affiliation": "National Cheng Kung University"}],
+  "license": "MIT",
+  "description": "Analysis pipeline (Python) for a pre-specified evaluation of 69 PGS Catalog scores for 32 traits in the Taiwan Biobank. Code only: no individual-level data and no result tables are included.",
+  "keywords": ["polygenic score", "calibration", "prediction interval", "subgroup", "Taiwan Biobank"]
+}

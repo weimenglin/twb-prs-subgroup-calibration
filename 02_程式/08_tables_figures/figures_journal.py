@@ -45,6 +45,7 @@ plt.rcParams.update({
     "legend.frameon": False, "mathtext.default": "regular"})
 MM = 1 / 25.4
 W2 = 180 * MM
+W3 = 178 * MM   # main-text figures: full text width of the 86-mm two-column design, so 7-pt text prints at 7 pt
 
 # Okabe–Ito
 C_BLUE, C_ORANGE, C_GREEN, C_VERM, C_PURPLE, C_SKY, C_YEL, C_GREY = (
@@ -58,7 +59,7 @@ FACETS = ["性別", "年齡層", "教育程度", "PC1 四分位"]
 FACET_EN = {"性別": "Sex", "年齡層": "Age group", "教育程度": "Education", "PC1 四分位": "PC1 quartile"}
 LEVELS = {"性別": ["男", "女"], "年齡層": ["<40", "40–49", "50–59", "≥60"],
           "教育程度": ["國中以下", "高中職", "大學專科", "研究所以上"], "PC1 四分位": ["Q1", "Q2", "Q3", "Q4"]}
-SUB_EN = {"男": "Male", "女": "Female", "國中以下": "≤Junior high", "高中職": "Senior high", "大學專科": "College",
+SUB_EN = {"男": "Male", "女": "Female", "國中以下": "≤Jr high", "高中職": "Senior high", "大學專科": "College",
           "研究所以上": "Graduate"}
 EN2ZH_FACET = {v: k for k, v in FACET_EN.items()}
 EN2ZH_SUB = {"Male": "男", "Female": "女", "Junior high or less": "國中以下", "Senior high/vocational": "高中職",
@@ -100,7 +101,7 @@ def panel(ax, letter, dx=-0.02, dy=1.02, fig=None):
 
 
 def save(fig, name, data=None):
-    fig.savefig(os.path.join(OUT, name + ".pdf"))
+    fig.savefig(os.path.join(OUT, name + ".pdf"), dpi=600)   # 600 dpi for the raster heat-map panels
     fig.savefig(os.path.join(OUT, name + ".png"), dpi=400)
     plt.close(fig)
     if data is not None:
@@ -141,9 +142,9 @@ def judgments():
 
 # ============================================================ Figure 1
 def fig1():
-    fig = plt.figure(figsize=(W2, 128 * MM))
-    gs = fig.add_gridspec(2, 2, width_ratios=[1.12, 1], height_ratios=[1, 0.60], wspace=0.24, hspace=1.02,
-                          left=0.005, right=0.985, top=0.955, bottom=0.165)
+    fig = plt.figure(figsize=(W3, 86 * MM))
+    gs = fig.add_gridspec(2, 2, width_ratios=[1.12, 1], height_ratios=[1, 0.66], wspace=0.24, hspace=1.0,
+                          left=0.005, right=0.985, top=0.95, bottom=0.215)
     # ---- a: design schematic
     ax = fig.add_subplot(gs[:, 0])
     ax.set_xlim(0, 100)
@@ -178,8 +179,8 @@ def fig1():
     arrow(74.5, 54.5, 74.5, 50.1)
     box(3, 3, 45, 21.5, "Pre-specified rule", ["difference / poorly calibrated", "equivalent / acceptable",
         "indeterminate"], "#F4ECF4")
-    box(52, 3, 45, 21.5, "Secondary analyses", ["recalibration (B0–B2, R1, R2)", "temporal, regional splits",
-        "sensitivity analyses", "model without PRS (post hoc)"], "#F2F2F2")
+    box(52, 3, 45, 21.5, "Secondary analyses", ["recalibration (B0–B2, R1, R2)", "temporal, regional, sensitivity",
+        "model without PRS (post hoc)"], "#F2F2F2")
     arrow(25.5, 29.5, 25.5, 25.1)
     arrow(74.5, 29.5, 74.5, 25.1)
 
@@ -197,13 +198,14 @@ def fig1():
             axb.plot([i, i], [r["95% CI lower"], r["95% CI upper"]], color=CAT_COLOR[r["Source category"]], lw=0.6, zorder=2)
             axb.plot(i, r["Estimate"], "o", ms=2.6, color=CAT_COLOR[r["Source category"]], mec="white", mew=0.25, zorder=3)
     axb.set_xticks(range(len(order)))
-    axb.set_xticklabels([TRAIT_SHORT[k] for k in order], rotation=90, fontsize=7)
-    axb.set_ylabel("Incremental R² (whole sample)")
+    ABBR = {"Waist circumference": "Waist circ.", "Calcaneal T-score": "Calcaneal T", "Total cholesterol": "Total chol.", "Total bilirubin": "Total bilirubin"}
+    axb.set_xticklabels([ABBR.get(TRAIT_SHORT[k], TRAIT_SHORT[k]) for k in order], rotation=90, fontsize=7)
+    axb.set_ylabel("Incremental R²")
     axb.set_xlim(-0.7, len(order) - 0.3)
     axb.set_ylim(0, None)
     axb.legend(handles=[Line2D([], [], marker="o", lw=0, ms=3.2, color=c, label=CAT_SHORT[k]) for k, c in CAT_COLOR.items()],
                loc="upper right", handletextpad=0.2, borderaxespad=0.1, labelspacing=0.3)
-    panel(axb, "b", dx=-0.11)
+    panel(axb, "b", dx=-0.12, dy=1.04)
     COUNTS["fig1b_n_quant_scores"] = int(len(q))
 
     # ---- c: binary AUC ; d: rule illustration
@@ -220,9 +222,9 @@ def fig1():
     axc.axhline(0.5, color="#999999", lw=0.5, ls="--")
     axc.set_xticks(range(len(border)))
     axc.set_xticklabels(["T2D", "Hypertension", "Hyperchol.", "Gout", "Obesity", "Low eGFR"], rotation=90, fontsize=7)
-    axc.set_ylabel("AUC of PRS alone")
+    axc.set_ylabel("AUC (PRS alone)")
     axc.set_xlim(-0.6, len(border) - 0.4)
-    panel(axc, "c", dx=-0.30)
+    panel(axc, "c", dx=-0.36, dy=1.06)
     COUNTS["fig1c_n_binary_scores"] = int(len(b))
 
     axd = fig.add_subplot(sub[0, 1])
@@ -267,9 +269,9 @@ def fig2():
     e1 = rd(os.path.join(FDATA, "fig2a_E1_incremental_r2_representative.csv"))
     e3 = rd(os.path.join(FDATA, "fig2b_E3_auc_representative.csv"))
     jz = judgments()
-    fig = plt.figure(figsize=(W2, 178 * MM))
-    gs = fig.add_gridspec(2, 4, width_ratios=[1.0, 0.13, 0.25, 0.62], height_ratios=[1, 0.42], wspace=0.06, hspace=0.70,
-                          left=0.15, right=0.985, top=0.955, bottom=0.105)
+    fig = plt.figure(figsize=(W3, 138 * MM))
+    gs = fig.add_gridspec(2, 4, width_ratios=[1.0, 0.13, 0.25, 0.62], height_ratios=[1, 0.34], wspace=0.06, hspace=0.58,
+                          left=0.15, right=0.985, top=0.96, bottom=0.125)
     # ---- a: heatmap of relative incremental R2
     ax = fig.add_subplot(gs[0, 0])
     ovr = e1[e1.facet == "全體"].set_index("trait")
@@ -303,15 +305,15 @@ def fig2():
     COUNTS["fig2a_ratio_max"] = float(np.nanmax(M))
     COUNTS["fig2a_cells_clipped"] = int(np.sum((M < 0.5) | (M > 2)))
     panel(ax, "a", dx=-0.27, dy=1.03)
-    cax = ax.inset_axes([0.0, -0.285, 0.42, 0.018])
+    cax = ax.inset_axes([0.0, -0.27, 0.42, 0.018])
     cb = fig.colorbar(im, cax=cax, orientation="horizontal", ticks=[-1, -0.585, 0, 0.585, 1])
     cb.ax.set_xticklabels(["0.5", "0.67", "1", "1.5", "2"])
     cb.outline.set_linewidth(0.4)
-    cb.ax.tick_params(length=1.5, labelsize=5.6)
+    cb.ax.tick_params(length=1.5, labelsize=7)
     cax.set_title("Subgroup / whole-sample\nincremental R²", fontsize=7, pad=2, loc="left")
     ax.legend(handles=[Patch(fc="white", ec="black", lw=1.0, label="Substantial difference (pre-specified rule)"),
                        Patch(fc="white", ec="#666666", hatch="////", lw=0.4, label="Effect too weak")],
-              loc="upper left", bbox_to_anchor=(0.50, -0.215), handlelength=1.6, labelspacing=0.35, borderaxespad=0)
+              loc="upper left", bbox_to_anchor=(0.50, -0.205), handlelength=1.6, labelspacing=0.35, borderaxespad=0)
     # ---- overall bar
     axo = fig.add_subplot(gs[0, 1])
     v = [ovr.loc[t, "estimate"] for t in QUANT_ORDER]
@@ -377,7 +379,7 @@ def fig2():
     axc.set_xlim(-0.6, len(allc) - 0.4)
     axc.legend(handles=[Line2D([], [], marker="o", lw=0.7, ms=3, color=BIN_COLOR[t], label=TRAIT_SHORT[t]) for t in BIN_ORDER],
                loc="upper left", ncol=3, bbox_to_anchor=(-0.02, 1.14), columnspacing=0.7, handletextpad=0.2, handlelength=1.4, borderaxespad=0)
-    panel(axc, "c", dx=-0.13, dy=1.08)
+    panel(axc, "c", dx=-0.17, dy=1.12)
     # ---- d: judgment counts
     axd = fig.add_subplot(gsb[0, 1])
     cats = [("有實質差異", "Substantial difference", C_VERM), ("等效", "Equivalent", "#3B8FD9"), ("無法判定", "Indeterminate", "#BDBDBD"),
@@ -406,7 +408,7 @@ def fig2():
     axd.legend(handles=[Patch(fc=c, hatch="////" if zh == "效應過弱" else None, ec="white", label=en) for zh, en, c in cats],
                loc="upper left", ncol=2, bbox_to_anchor=(-0.05, 1.24), columnspacing=0.8, handlelength=1.2, handletextpad=0.4,
                labelspacing=0.3, borderaxespad=0)
-    panel(axd, "d", dx=-0.50, dy=1.08)
+    panel(axd, "d", dx=-0.58, dy=1.12)
     save(fig, "Fig2_accuracy_by_subgroup", pd.DataFrame(rows))
 
 
@@ -415,8 +417,8 @@ def fig3():
     e2 = rd(os.path.join(FDATA, "fig3a_E2_coverage_heatmap_representative.csv"))
     ph = rd(os.path.join(FDATA, "figS11_posthoc_covariates_only_vs_M0.csv"))
     jz = judgments()
-    fig = plt.figure(figsize=(W2, 165 * MM))
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 0.86], wspace=0.24, left=0.16, right=0.985, top=0.95, bottom=0.155)
+    fig = plt.figure(figsize=(W3, 106 * MM))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 0.86], wspace=0.24, left=0.16, right=0.985, top=0.95, bottom=0.215)
     ax = fig.add_subplot(gs[0, 0])
     M = np.full((len(QUANT_ORDER), len(COLS)), np.nan)
     rows = []
@@ -443,14 +445,14 @@ def fig3():
     COUNTS["fig3a_cells_outside_88_92_point"] = int(np.sum((M < 0.88) | (M > 0.92)))
     COUNTS["fig3a_cells"] = int(np.isfinite(M).sum())
     panel(ax, "a", dx=-0.27, dy=1.02)
-    cax = ax.inset_axes([0.0, -0.155, 0.46, 0.012])
+    cax = ax.inset_axes([0.0, -0.20, 0.46, 0.014])
     cb = fig.colorbar(im, cax=cax, orientation="horizontal", ticks=[-8, -4, -2, 0, 2, 4, 8])
     cb.ax.set_xticklabels(["82", "86", "88", "90", "92", "94", "98"])
     cb.outline.set_linewidth(0.4)
-    cb.ax.tick_params(length=1.5, labelsize=5.6)
+    cb.ax.tick_params(length=1.5, labelsize=7)
     cax.set_title("Coverage of 90% interval (%)", fontsize=7, pad=2, loc="left")
     ax.legend(handles=[Patch(fc="white", ec="black", lw=1.0, label="Poorly calibrated\n(pre-specified rule)")],
-              loc="upper left", bbox_to_anchor=(0.60, -0.118), handlelength=1.6, borderaxespad=0)
+              loc="upper left", bbox_to_anchor=(0.60, -0.15), handlelength=1.6, borderaxespad=0)
 
     right = gs[0, 1].subgridspec(3, 1, height_ratios=[1, 1, 0.82], hspace=0.58)
     # ---- b: M0 vs covariates-only
